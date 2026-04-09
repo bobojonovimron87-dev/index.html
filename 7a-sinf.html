@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-A Sinf | O'quvchilar Portali</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8001C;
+    --dark-red: #b0001a;
+    --navy: #0A1628;
+    --blue: #0057A8;
+    --light-blue: #1a7fe8;
+    --white: #ffffff;
+    --gray: #f4f6fa;
+    --text: #1a1a2e;
+    --gold: #FFB800;
+    --green: #00A651;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0A1628 60%, #0057A8 100%);
+    border-bottom: 4px solid var(--red);
+    position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .top-bar {
+    background: var(--red);
+    padding: 6px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .top-bar span { opacity: 0.95; letter-spacing: 0.5px; }
+  .top-bar .live-badge {
+    background: var(--white);
+    color: var(--red);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 11px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 40px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: var(--red);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 900;
+    color: white;
+    box-shadow: 0 4px 16px rgba(232,0,28,0.5);
+  }
+  .logo-text h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px; font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .logo-text p {
+    font-size: 12px; color: rgba(255,255,255,0.65);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600; font-size: 14px;
+    transition: all .25s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--red); color: white;
+  }
+  .nav-search {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px; overflow: hidden;
+    padding: 6px 16px; gap: 8px;
+  }
+  .nav-search input {
+    background: none; border: none; outline: none;
+    color: white; font-size: 14px; width: 160px;
+  }
+  .nav-search input::placeholder { color: rgba(255,255,255,0.4); }
+  .nav-search button {
+    background: var(--red); border: none;
+    color: white; border-radius: 20px;
+    padding: 4px 14px; font-weight: 700; cursor: pointer;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0A1628 0%, #0d2147 60%, #0057A8 100%);
+    padding: 60px 40px 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position: absolute; top:-100px; right:-100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,0,28,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    padding: 4px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 42px; font-weight: 900; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h2 span { color: var(--red); }
+  .hero p { color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: white;
+    padding: 12px 28px; border-radius: 10px;
+    font-weight: 800; font-size: 15px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(232,0,28,0.4);
+  }
+  .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 12px 28px; border-radius: 10px;
+    font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.3);
+    transition: all .2s; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  /* Hero video card */
+  .hero-video {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; overflow: hidden;
+    position: relative;
+  }
+  .hero-video-thumb {
+    width: 100%; height: 220px;
+    background: linear-gradient(135deg, #0057A8, #E8001C);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 70px; position: relative; cursor: pointer;
+  }
+  .play-btn {
+    width: 70px; height: 70px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: transform .2s;
+  }
+  .hero-video-thumb:hover .play-btn { transform: scale(1.1); }
+  .hero-video-info { padding: 16px; }
+  .hero-video-info h4 { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .hero-video-info p { color: rgba(255,255,255,0.55); font-size: 13px; }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--red);
+    padding: 20px 40px;
+    display: flex; justify-content: space-around;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .stat-item { text-align: center; }
+  .stat-item .num { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; }
+  .stat-item .lbl { font-size: 12px; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 40px; display: grid; grid-template-columns: 1fr 340px; gap: 30px; }
+
+  /* Section titles */
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-title h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px; font-weight: 800;
+  }
+  .section-title .line {
+    flex: 1; height: 2px;
+    background: linear-gradient(to right, var(--red), transparent);
+  }
+  .section-title .badge-count {
+    background: var(--red);
+    font-size: 12px; font-weight: 800;
+    padding: 2px 10px; border-radius: 20px;
+  }
+
+  /* ── NEWS CARDS ── */
+  .news-grid { display: flex; flex-direction: column; gap: 16px; }
+  .news-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; overflow: hidden;
+    display: grid; grid-template-columns: 130px 1fr;
+    transition: all .25s; cursor: pointer;
+  }
+  .news-card:hover { border-color: var(--red); transform: translateX(4px); background: rgba(255,255,255,0.08); }
+  .news-card-img {
+    height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px;
+  }
+  .news-card-img.blue { background: linear-gradient(135deg, #0057A8, #1a7fe8); }
+  .news-card-img.red { background: linear-gradient(135deg, #E8001C, #ff4d6d); }
+  .news-card-img.green { background: linear-gradient(135deg, #00A651, #00d165); }
+  .news-card-img.gold { background: linear-gradient(135deg, #FFB800, #ffd460); }
+  .news-card-body { padding: 14px; display: flex; flex-direction: column; justify-content: center; }
+  .news-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .news-tag.red { color: var(--red); }
+  .news-tag.blue { color: var(--light-blue); }
+  .news-tag.green { color: var(--green); }
+  .news-tag.gold { color: var(--gold); }
+  .news-card-body h4 { font-weight: 700; font-size: 15px; line-height: 1.4; margin-bottom: 6px; }
+  .news-card-body p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  /* ── CHANNELS (sidebar) ── */
+  .sidebar { display: flex; flex-direction: column; gap: 24px; }
+
+  .channel-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; overflow: hidden;
+  }
+  .channel-header {
+    background: var(--red);
+    padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 14px;
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .channel-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer; transition: background .2s;
+  }
+  .channel-item:last-child { border-bottom: none; }
+  .channel-item:hover { background: rgba(255,255,255,0.07); }
+  .ch-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .ch-info { flex: 1; }
+  .ch-info h5 { font-weight: 700; font-size: 14px; }
+  .ch-info p { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .ch-badge {
+    font-size: 10px; font-weight: 800;
+    padding: 3px 8px; border-radius: 20px;
+  }
+  .ch-badge.premium { background: var(--gold); color: #000; }
+  .ch-badge.free { background: var(--green); color: white; }
+  .ch-badge.new { background: var(--red); color: white; }
+
+  /* ── SCHEDULE TABLE ── */
+  .schedule-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; overflow: hidden;
+  }
+  .schedule-header {
+    background: linear-gradient(90deg, #0057A8, #0A1628);
+    padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: rgba(0,87,168,0.3);
+    padding: 10px 12px;
+    font-size: 12px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.7);
+    text-align: left;
+  }
+  tbody tr { border-bottom: 1px solid rgba(255,255,255,0.05); transition: background .2s; }
+  tbody tr:hover { background: rgba(255,255,255,0.04); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 10px 12px; font-size: 13px; }
+  tbody td:first-child { color: var(--gold); font-weight: 700; }
+  .subject-badge {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+  }
+  .sb-math { background: rgba(0,87,168,0.3); color: #7eb8ff; }
+  .sb-lit { background: rgba(0,166,81,0.3); color: #7ddfad; }
+  .sb-phys { background: rgba(232,0,28,0.25); color: #ff8a96; }
+  .sb-eng { background: rgba(255,184,0,0.2); color: #ffd460; }
+  .sb-hist { background: rgba(138,43,226,0.25); color: #d4a3ff; }
+  .sb-bio { background: rgba(0,200,150,0.2); color: #7dffde; }
+  .sb-geo { background: rgba(255,100,0,0.2); color: #ffb480; }
+
+  /* ── TOP STUDENTS ── */
+  .students-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .student-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 16px 12px; text-align: center;
+    transition: all .2s; cursor: pointer;
+  }
+  .student-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .student-card:nth-child(1) { border-color: var(--gold); background: rgba(255,184,0,0.08); }
+  .student-card:nth-child(2) { border-color: rgba(192,192,192,0.5); }
+  .student-card:nth-child(3) { border-color: rgba(205,127,50,0.5); }
+  .student-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin: 0 auto 10px;
+    border: 3px solid transparent;
+  }
+  .rank-1 .student-avatar { border-color: var(--gold); background: rgba(255,184,0,0.15); }
+  .rank-2 .student-avatar { border-color: silver; background: rgba(192,192,192,0.1); }
+  .rank-3 .student-avatar { border-color: #cd7f32; background: rgba(205,127,50,0.1); }
+  .student-rank { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+  .rank-1 .student-rank { color: var(--gold); }
+  .rank-2 .student-rank { color: silver; }
+  .rank-3 .student-rank { color: #cd7f32; }
+  .student-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .student-score { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  /* ── LIVE TICKER ── */
+  .ticker-wrap {
+    background: rgba(0,0,0,0.4);
+    border-top: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+    padding: 10px 0; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .ticker-label {
+    background: var(--red);
+    padding: 4px 16px;
+    font-size: 12px; font-weight: 900;
+    letter-spacing: 2px; text-transform: uppercase;
+    white-space: nowrap; flex-shrink: 0;
+    margin-right: 16px;
+  }
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .ticker-item { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); }
+  .ticker-dot { color: var(--gold); margin: 0 8px; }
+
+  /* ── VIDEO GRID ── */
+  .videos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 8px; }
+  .video-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; overflow: hidden;
+    cursor: pointer; transition: all .25s;
+  }
+  .video-card:hover { border-color: var(--light-blue); transform: translateY(-4px); }
+  .video-thumb {
+    height: 120px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+  .video-thumb .v-play {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; position: absolute;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .video-lock {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--gold); color: #000;
+    font-size: 10px; font-weight: 800;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .video-card-body { padding: 10px 12px; }
+  .video-card-body h5 { font-size: 13px; font-weight: 700; margin-bottom: 4px; line-height: 1.35; }
+  .video-card-body p { font-size: 11px; color: rgba(255,255,255,0.45); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050d1a;
+    border-top: 4px solid var(--red);
+    padding: 32px 40px 20px;
+    margin-top: 40px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px;
+    margin-bottom: 24px;
+  }
+  .footer-brand h4 { font-family: 'Montserrat',sans-serif; font-size: 18px; font-weight: 900; margin-bottom: 10px; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+  .footer-col h5 { font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 8px; transition: color .2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8); z-index: 9999;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #0d1f3c;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-top: 4px solid var(--red);
+    border-radius: 18px; padding: 32px;
+    max-width: 420px; width: 90%;
+    animation: popIn .3s ease;
+  }
+  @keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal h3 { font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; margin-bottom:8px; }
+  .modal p { font-size:14px; color:rgba(255,255,255,0.65); margin-bottom:20px; }
+  .modal-btns { display:flex; gap:10px; }
+  .modal-close { position:absolute; right:16px; top:16px; background:none; border:none; color:rgba(255,255,255,0.5); font-size:22px; cursor:pointer; }
+
+  /* animations */
+  .fade-in { opacity:0; transform:translateY(24px); animation: fadeUp .6s ease forwards; }
+  @keyframes fadeUp { to{opacity:1;transform:translateY(0)} }
+  .delay-1{animation-delay:.1s} .delay-2{animation-delay:.2s} .delay-3{animation-delay:.3s}
+
+  /* scrollbar */
+  ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:#0A1628} ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="premiumModal" style="position:fixed">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:36px;margin-bottom:12px">🔐</div>
+    <h3>Premium Kanal</h3>
+    <p>Bu kanalga kirish uchun Premium obuna kerak. O'qituvchingizdan ruxsat oling yoki obuna qiling.</p>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="closeModal()">Obuna bo'lish</button>
+      <button class="btn-outline" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<header>
+  <div class="top-bar">
+    <span>📅 2024–2025 O'quv Yili | 3-Chorak</span>
+    <span>🏫 1-Sonli Umumta'lim Maktabi, Toshkent</span>
+    <span class="live-badge">🔴 JONLI</span>
+  </div>
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">7A</div>
+      <div class="logo-text">
+        <h1>7-A Sinf Portali</h1>
+        <p>O'quvchilar axborot tizimi</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Bosh sahifa</a>
+      <a href="#news">Yangiliklar</a>
+      <a href="#schedule">Dars jadvali</a>
+      <a href="#channels">Kanallar</a>
+      <a href="#videos">Darslar</a>
+    </div>
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Qidirish...">
+      <button>Izla</button>
+    </div>
+  </nav>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">🔴 SO'NGGI</div>
+  <div class="ticker-track">
+    <span class="ticker-item">📢 Matematika olimpiadasi: 14-aprel <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">🏆 7-A sinfi sport musobaqasida 1-o'rin oldi! <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">📚 Ona tili darsidan yangi topshiriq berildi <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">🎨 Rasm darsiga kreyonlar olib kelinsin <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">📢 Matematika olimpiadasi: 14-aprel <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">🏆 7-A sinfi sport musobaqasida 1-o'rin oldi! <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">📚 Ona tili darsidan yangi topshiriq berildi <span class="ticker-dot">●</span></span>
+    <span class="ticker-item">🎨 Rasm darsiga kreyonlar olib kelinsin <span class="ticker-dot">●</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="fade-in">
+      <span class="hero-badge">📡 7-A O'quvchilar Portali</span>
+      <h2>Bilim — bu<br><span>kelajak kalitidir!</span></h2>
+      <p>7-A sinf o'quvchilari uchun maxsus portal. Dars jadvali, yangiliklar, video darslar va ko'p narsalar bir joyda!</p>
+      <div class="hero-btns">
+        <a href="#schedule" class="btn-primary">📅 Dars Jadvali</a>
+        <a href="#channels" class="btn-outline">📺 Kanallar</a>
+      </div>
+    </div>
+    <div class="hero-video fade-in delay-2">
+      <div class="hero-video-thumb" onclick="alert('Video ijro etilmoqda...')">
+        <div style="font-size:60px;opacity:0.3;position:absolute">🎓</div>
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="hero-video-info">
+        <h4>🎬 7-A Sinf Hayoti — 2024-2025</h4>
+        <p>2:34 • 1.2K ko'rish • 1 soat oldin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="num">28</div><div class="lbl">O'quvchilar</div></div>
+  <div class="stat-item"><div class="num">14</div><div class="lbl">Fanlar</div></div>
+  <div class="stat-item"><div class="num">6</div><div class="lbl">Kanallar</div></div>
+  <div class="stat-item"><div class="num">47</div><div class="lbl">Video darslar</div></div>
+  <div class="stat-item"><div class="num">98%</div><div class="lbl">Davomat</div></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+  <!-- LEFT COLUMN -->
+  <div>
+
+    <!-- NEWS -->
+    <div id="news" class="section-title">
+      <h3>📰 Yangiliklar</h3>
+      <div class="line"></div>
+      <span class="badge-count">8 ta</span>
+    </div>
+    <div class="news-grid fade-in">
+      <div class="news-card">
+        <div class="news-card-img blue">🏆</div>
+        <div class="news-card-body">
+          <div class="news-tag blue">Sport</div>
+          <h4>7-A sinfi futbol musobaqasida g'olib bo'ldi!</h4>
+          <p>⏱ 2 soat oldin • ✅ Tasdiqlangan</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img red">📢</div>
+        <div class="news-card-body">
+          <div class="news-tag red">Muhim</div>
+          <h4>14-aprel — Matematika olimpiadasi! Barcha ishtirokchilar ro'yxatga olinsin</h4>
+          <p>⏱ 5 soat oldin • 📌 Pinlangan</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img green">📚</div>
+        <div class="news-card-body">
+          <div class="news-tag green">Ta'lim</div>
+          <h4>Ona tili fani bo'yicha insho topshirig'i: "Mening vatanim" mavzusida</h4>
+          <p>⏱ 1 kun oldin • 🖊 O'qituvchi: Salimova N.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img gold">🎨</div>
+        <div class="news-card-body">
+          <div class="news-tag gold">Ijod</div>
+          <h4>Tasviriy san'at ko'rgazmasi — 20-aprel kuni bo'lib o'tadi</h4>
+          <p>⏱ 2 kun oldin • 🎭 Madaniyat bo'limi</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div id="schedule" style="margin-top:36px">
+      <div class="section-title">
+        <h3>📅 Dars Jadvali — Dushanba</h3>
+        <div class="line"></div>
+      </div>
+      <div class="schedule-card">
+        <div class="schedule-header">🕐 Haftalik Jadval — 7-A Sinf</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Soat</th>
+              <th>Fan</th>
+              <th>O'qituvchi</th>
+              <th>Xona</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>08:00</td><td><span class="subject-badge sb-math">Matematika</span></td><td>Karimov A.</td><td>215</td></tr>
+            <tr><td>08:45</td><td><span class="subject-badge sb-lit">Ona tili</span></td><td>Salimova N.</td><td>108</td></tr>
+            <tr><td>09:30</td><td><span class="subject-badge sb-eng">Ingliz tili</span></td><td>Tosheva M.</td><td>312</td></tr>
+            <tr><td>10:15</td><td><span class="subject-badge sb-phys">Fizika</span></td><td>Umarov B.</td><td>Lab-1</td></tr>
+            <tr><td>11:00</td><td><span class="subject-badge sb-hist">Tarix</span></td><td>Nazarov S.</td><td>204</td></tr>
+            <tr><td>11:45</td><td><span class="subject-badge sb-bio">Biologiya</span></td><td>Xoliqova D.</td><td>Lab-2</td></tr>
+            <tr><td>12:30</td><td><span class="subject-badge sb-geo">Geografiya</span></td><td>Razzaqov J.</td><td>110</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div id="videos" style="margin-top:36px">
+      <div class="section-title">
+        <h3>🎬 Video Darslar</h3>
+        <div class="line"></div>
+        <span class="badge-count">47 ta</span>
+      </div>
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#0057A8,#1a7fe8)">
+            📐
+            <div class="v-play">▶</div>
+          </div>
+          <div class="video-card-body">
+            <h5>Uchburchaklar yuzasi — Qoida va misollar</h5>
+            <p>Matematika • 18:42 • 342 ko'rish</p>
+          </div>
+        </div>
+        <div class="video-card" onclick="openModal()">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#E8001C,#ff6b6b)">
+            ⚗️
+            <div class="v-play">🔒</div>
+            <div class="video-lock">PREMIUM</div>
+          </div>
+          <div class="video-card-body">
+            <h5>Kimyoviy reaksiyalar — Batafsil kurs</h5>
+            <p>Kimyo • 45:10 • Premium</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#00A651,#00d165)">
+            🌍
+            <div class="v-play">▶</div>
+          </div>
+          <div class="video-card-body">
+            <h5>O'rta Osiyo iqlimi — Geografiya darsi</h5>
+            <p>Geografiya • 22:15 • 189 ko'rish</p>
+          </div>
+        </div>
+        <div class="video-card" onclick="openModal()">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#FFB800,#ffd460)">
+            ⚡
+            <div class="v-play">🔒</div>
+            <div class="video-lock">PREMIUM</div>
+          </div>
+          <div class="video-card-body">
+            <h5>Elektr energiyasi — To'liq kurs</h5>
+            <p>Fizika • 1:02:30 • Premium</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#8a2be2,#d4a3ff)">
+            📖
+            <div class="v-play">▶</div>
+          </div>
+          <div class="video-card-body">
+            <h5>Navoiy she'rlari tahlili</h5>
+            <p>Adabiyot • 31:07 • 521 ko'rish</p>
+          </div>
+        </div>
+        <div class="video-card" onclick="openModal()">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#ff6b35,#ff9a56)">
+            🧬
+            <div class="v-play">🔒</div>
+            <div class="video-lock">PREMIUM</div>
+          </div>
+          <div class="video-card-body">
+            <h5>Hujayralar tuzilishi — Batafsil</h5>
+            <p>Biologiya • 38:55 • Premium</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP STUDENTS -->
+    <div style="margin-top:36px">
+      <div class="section-title">
+        <h3>🏆 Eng Yaxshi O'quvchilar</h3>
+        <div class="line"></div>
+      </div>
+      <div class="students-grid">
+        <div class="student-card rank-1">
+          <div class="student-avatar">🥇</div>
+          <div class="student-rank">#1</div>
+          <div class="student-name">Aziza Yusupova</div>
+          <div class="student-score">⭐ 98.5 ball</div>
+        </div>
+        <div class="student-card rank-2">
+          <div class="student-avatar">🥈</div>
+          <div class="student-rank">#2</div>
+          <div class="student-name">Bekzod Aliyev</div>
+          <div class="student-score">⭐ 96.2 ball</div>
+        </div>
+        <div class="student-card rank-3">
+          <div class="student-avatar">🥉</div>
+          <div class="student-rank">#3</div>
+          <div class="student-name">Malika Raximova</div>
+          <div class="student-score">⭐ 94.8 ball</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="channels">
+
+    <!-- FREE CHANNELS -->
+    <div class="channel-card">
+      <div class="channel-header">📺 Bepul Kanallar</div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:linear-gradient(135deg,#0057A8,#1a7fe8)">📐</div>
+        <div class="ch-info">
+          <h5>Matematika Kanali</h5>
+          <p>Har kuni yangi darslar</p>
+        </div>
+        <span class="ch-badge free">BEPUL</span>
+      </div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:linear-gradient(135deg,#00A651,#00d165)">📖</div>
+        <div class="ch-info">
+          <h5>Ona Tili va Adabiyot</h5>
+          <p>Grammatika, she'rlar</p>
+        </div>
+        <span class="ch-badge free">BEPUL</span>
+      </div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:linear-gradient(135deg,#FFB800,#ffd460)">🌍</div>
+        <div class="ch-info">
+          <h5>Geografiya Dunyosi</h5>
+          <p>Xaritalar, iqlim</p>
+        </div>
+        <span class="ch-badge new">YANGI</span>
+      </div>
+    </div>
+
+    <!-- PREMIUM CHANNELS -->
+    <div class="channel-card">
+      <div class="channel-header">👑 Premium Kanallar</div>
+      <div class="channel-item" onclick="openModal()" style="cursor:pointer">
+        <div class="ch-icon" style="background:linear-gradient(135deg,#E8001C,#ff4d6d)">⚡</div>
+        <div class="ch-info">
+          <h5>Fizika Laboratoriyasi</h5>
+          <p>Tajribalar, testlar</p>
+        </div>
+        <span class="ch-badge premium">💎 PRO</span>
+      </div>
+      <div class="channel-item" onclick="openModal()" style="cursor:pointer">
+        <div class="ch-icon" style="background:linear-gradient(135deg,#8a2be2,#d4a3ff)">⚗️</div>
+        <div class="ch-info">
+          <h5>Kimyo Sehrlari</h5>
+          <p>Reaksiyalar, formulalar</p>
+        </div>
+        <span class="ch-badge premium">💎 PRO</span>
+      </div>
+      <div class="channel-item" onclick="openModal()" style="cursor:pointer">
+        <div class="ch-icon" style="background:linear-gradient(135deg,#ff6b35,#ff9a56)">🧬</div>
+        <div class="ch-info">
+          <h5>Biologiya Plus</h5>
+          <p>Hujayralar, organizmlar</p>
+        </div>
+        <span class="ch-badge premium">💎 PRO</span>
+      </div>
+      <div style="padding:14px 16px">
+        <button class="btn-primary" style="width:100%;text-align:center" onclick="openModal()">💎 Premium Olish</button>
+      </div>
+    </div>
+
+    <!-- UPCOMING EVENTS -->
+    <div class="channel-card">
+      <div class="channel-header" style="background:linear-gradient(90deg,#0057A8,#0A1628)">📆 Yaqindagi Tadbirlar</div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:rgba(232,0,28,0.2);color:var(--red)">📐</div>
+        <div class="ch-info">
+          <h5>Matematika Olimpiadasi</h5>
+          <p>14-aprel, 09:00</p>
+        </div>
+      </div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:rgba(255,184,0,0.2);color:var(--gold)">🎨</div>
+        <div class="ch-info">
+          <h5>Rasm Ko'rgazmasi</h5>
+          <p>20-aprel, 14:00</p>
+        </div>
+      </div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:rgba(0,166,81,0.2);color:var(--green)">🏃</div>
+        <div class="ch-info">
+          <h5>Sport Bayrami</h5>
+          <p>25-aprel, 10:00</p>
+        </div>
+      </div>
+      <div class="channel-item">
+        <div class="ch-icon" style="background:rgba(0,87,168,0.2);color:var(--light-blue)">🎓</div>
+        <div class="ch-info">
+          <h5>Chorak Yakunlash</h5>
+          <p>30-aprel, 11:00</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="channel-card">
+      <div class="channel-header" style="background:linear-gradient(90deg,#E8001C,#0A1628)">⚡ Tezkor Havolalar</div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+        <a href="#" style="text-decoration:none"><button class="btn-outline" style="width:100%;text-align:left;padding:10px 14px">📝 Uyga vazifa</button></a>
+        <a href="#" style="text-decoration:none"><button class="btn-outline" style="width:100%;text-align:left;padding:10px 14px">📊 Baholarim</button></a>
+        <a href="#" style="text-decoration:none"><button class="btn-outline" style="width:100%;text-align:left;padding:10px 14px">✅ Davomat</button></a>
+        <a href="#" style="text-decoration:none"><button class="btn-primary" style="width:100%;text-align:left;padding:10px 14px">💬 Sinf Chati</button></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>🎓 7-A Sinf Portali</h4>
+      <p>1-Sonli Umumta'lim Maktabining 7-A sinfi uchun maxsus yaratilgan axborot-ta'lim platformasi. Barcha resurslar bir joyda!</p>
+      <br>
+      <p style="color:rgba(255,255,255,0.35);font-size:12px">© 2024–2025 • 7-A Sinf O'quvchilari</p>
+    </div>
+    <div class="footer-col">
+      <h5>Fanlar</h5>
+      <a href="#">Matematika</a>
+      <a href="#">Fizika</a>
+      <a href="#">Kimyo</a>
+      <a href="#">Biologiya</a>
+      <a href="#">Geografiya</a>
+    </div>
+    <div class="footer-col">
+      <h5>Portal</h5>
+      <a href="#">Yangiliklar</a>
+      <a href="#">Video darslar</a>
+      <a href="#">Jadval</a>
+      <a href="#">Reyting</a>
+    </div>
+    <div class="footer-col">
+      <h5>Bog'lanish</h5>
+      <a href="#">📞 +998 71 000-00-00</a>
+      <a href="#">✉️ 7a@maktab.uz</a>
+      <a href="#">📍 Toshkent shahri</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>7-A Sinf Portali — Barcha huquqlar himoyalangan</span>
+    <span>Toshkent • O'zbekiston 🇺🇿</span>
+  </div>
+</footer>
+
+<script>
+  function openModal() {
+    document.getElementById('premiumModal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('premiumModal').classList.remove('active');
+  }
+  document.getElementById('premiumModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+
+  // Animate on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1'; });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
